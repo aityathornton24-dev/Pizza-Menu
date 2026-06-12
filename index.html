@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hot N' Ready Retro Pizza Menu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="menu-board">
+    <div class="retro-header">
+        <h1>Hot N' Ready</h1><br>
+        <div class="tagline">You better get you one of these!</div>
+    </div>
+
+    <form id="pizzaForm" class="menu-grid">
+        
+        <div class="menu-card">
+            <div class="card-title">Fresh Slices</div>
+            
+            <div class="slice-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Supreme_pizza.jpg" alt="Pepperoni">
+                <div class="slice-info">
+                    <h4>PEPPERONI</h4>
+                    <span class="price-badge">$15.00</span>
+                </div>
+            </div>
+
+            <div class="slice-item">
+                <img src="https://imgur.com/a/YTDpO5I" alt="Veggie">
+                <div class="slice-info">
+                    <h4>VEGGIE DELUXE</h4>
+                    <span class="price-badge">$16.00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div class="card-title">Build Your Own</div>
+            
+            <input type="radio" name="pizzaMode" id="modeBYO" value="byo" checked style="display:none;">
+
+            <div class="byo-section">
+                <h4>1. Choose Size</h4>
+                <div class="btn-grid">
+                    <label class="retro-option">
+                        <input type="radio" name="size" value="10" checked>
+                        <span class="option-tile">S ($10)</span>
+                    </label>
+                    <label class="retro-option">
+                        <input type="radio" name="size" value="12">
+                        <span class="option-tile">M ($12)</span>
+                    </label>
+                    <label class="retro-option">
+                        <input type="radio" name="size" value="14">
+                        <span class="option-tile">L ($14)</span>
+                    </label>
+                    <label class="retro-option">
+                        <input type="radio" name="size" value="16">
+                        <span class="option-tile">XL ($16)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="byo-section">
+                <h4>2. Crust Type</h4>
+                <div class="btn-grid">
+                    <label class="retro-option">
+                        <input type="radio" name="crust" value="0" checked>
+                        <span class="option-tile">Thin ($0)</span>
+                    </label>
+                    <label class="retro-option">
+                        <input type="radio" name="crust" value="2">
+                        <span class="option-tile">Deep +$2</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="byo-section">
+                <h4>3. Toppings (+$0.75)</h4>
+                <div class="toppings-list">
+                    <label class="retro-option">
+                        <input type="checkbox" class="topping" value="0.75">
+                        <span class="option-tile">🍄 Mushroom</span>
+                    </label>
+                    <label class="retro-option">
+                        <input type="checkbox" class="topping" value="0.75">
+                        <span class="option-tile">🫑 Peppers</span>
+                    </label>
+                    <label class="retro-option">
+                        <input type="checkbox" class="topping" value="0.75">
+                        <span class="option-tile">🍍 Pineapple</span>
+                    </label>
+                    <label class="retro-option">
+                        <input type="checkbox" class="topping" value="0.75">
+                        <span class="option-tile">🥓 Sausage</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div class="card-title">Specialties</div>
+            
+            <label class="retro-option specialty-item">
+                <input type="radio" name="pizzaMode" value="20">
+                <span class="option-tile">
+                    <h5>SUPREME ($20)</h5>
+                    <p>Mushrooms, pepperoni, onions & green peppers</p>
+                </span>
+            </label>
+
+            <label class="retro-option specialty-item">
+                <input type="radio" name="pizzaMode" value="25">
+                <span class="option-tile">
+                    <h5>MEATLOVERS ($25)</h5>
+                    <p>Loaded with pepperoni, sausage, bacon, and ham</p>
+                </span>
+            </label>
+
+            <label class="retro-option specialty-item">
+                <input type="radio" name="pizzaMode" value="22">
+                <span class="option-tile">
+                    <h5>VEGGIE MADNESS ($22)</h5>
+                    <p>Fresh olives, diced tomatoes, spinach & feta</p>
+                </span>
+            </label>
+        </div>
+
+        <div class="menu-card">
+            <div class="card-title">Review</div>
+            
+            <div class="receipt-box">
+                <div class="receipt-header">HOT N' READY CASSETTE</div>
+                <div id="receiptDetails">1x Custom Pizza Box</div>
+            </div>
+
+            <div style="margin-top:10px;">
+                <div class="btn-grid">
+                    <label class="retro-option">
+                        <input type="radio" name="service" value="0" checked>
+                        <span class="option-tile">Pickup</span>
+                    </label>
+                    <label class="retro-option">
+                        <input type="radio" name="service" value="5">
+                        <span class="option-tile">Delivery +$5</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="total-display">
+                TOTAL DUE
+                <h3 id="total">$10.00</h3>
+            </div>
+
+            <button type="submit" class="order-btn">Place Order</button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById('pizzaForm');
+    const totalDisplay = document.getElementById('total');
+    const receiptDetails = document.getElementById('receiptDetails');
+
+    function calculateTotal() {
+        let total = 0;
+        let summaryText = "";
+        
+        const selectedMode = document.querySelector('input[name="pizzaMode"]:checked');
+
+        if (selectedMode && selectedMode.value !== 'byo') {
+            const specialtyPrice = parseFloat(selectedMode.value);
+            total += specialtyPrice;
+            summaryText += "1x Premium Specialty Pizza\n";
+        } else {
+            const selectedSize = document.querySelector('input[name="size"]:checked');
+            total += parseFloat(selectedSize.value);
+            summaryText += `1x Custom Size ${selectedSize.value}" Pizza\n`;
+
+            const selectedCrust = document.querySelector('input[name="crust"]:checked');
+            total += parseFloat(selectedCrust.value);
+            if(parseFloat(selectedCrust.value) > 0) summaryText += " + Premium Crust Type\n";
+
+            const toppings = document.querySelectorAll('.topping:checked');
+            toppings.forEach(topping => {
+                total += parseFloat(topping.value);
+            });
+            if(toppings.length > 0) summaryText += ` + (${toppings.length}) Custom Toppings\n`;
+        }
+
+        const selectedService = document.querySelector('input[name="service"]:checked');
+        const serviceCost = parseFloat(selectedService.value);
+        total += serviceCost;
+        if(serviceCost > 0) summaryText += " + Delivery Fee Included\n";
+
+        totalDisplay.textContent = `$${total.toFixed(2)}`;
+        receiptDetails.innerText = summaryText || "Empty Box Selected";
+    }
+
+    form.addEventListener('change', calculateTotal);
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert(`Order Received! Your total is ${totalDisplay.textContent}`);
+    });
+</script>
+
+</body>
+</html>
